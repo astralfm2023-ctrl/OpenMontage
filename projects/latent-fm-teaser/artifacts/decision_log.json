@@ -87,6 +87,17 @@
       ],
       "reason": "Same grammar as the teaser so it reads as the channel signature; no new paid generation.",
       "approved_by": "user"
+    },
+    {
+      "category": "deliverable",
+      "subject": "15s outro / end screen",
+      "selected": "hf-outro: wordmark + slogan, subscribe ring slot, two 640x360 video slots, particle thread along the bottom; audio = existing LumiMusic bed 17-32 s + procedural motif",
+      "options_considered": [
+        "new music generation (rejected_because: existing bed's resolving tail fits and costs nothing)",
+        "SFX only (rejected_because: 15 s needs a sustained bed under end-screen elements)"
+      ],
+      "reason": "Matches YouTube end-screen layout (5-20 s window) in the teaser's visual grammar; no new paid generation.",
+      "approved_by": "user"
     }
   ]
 }

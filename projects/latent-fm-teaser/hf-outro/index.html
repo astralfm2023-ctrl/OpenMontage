@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>LATENT FM — 15s Outro / End Screen</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "JBMono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "JBMono"; font-weight: 500; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); }
+      :root { --ink: #0e0f1a; --violet: #7b5cff; --amber: #ffb547; --paper: #f2efe8; }
+      html, body { margin: 0; padding: 0; background: var(--ink); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Pretendard", sans-serif; color: var(--paper); }
+      .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; }
+      #bg-fill { position: absolute; inset: 0; background: var(--ink); }
+      #field-clip canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+      /* left column */
+      #brand-block { position: absolute; left: 120px; top: 170px; width: 880px; display: block; }
+      #wordmark { display: flex; align-items: flex-end; font-weight: 600; font-size: 120px; line-height: 1; letter-spacing: 0.04em; height: 100px; }
+      .wl { display: block; }
+      .gap { display: block; width: 0.32em; }
+      #glyph-a { display: block; width: 81.9px; height: 85.4px; margin: 0 0.03em 17.3px 0.01em; overflow: visible; }
+      #slogan { margin-top: 44px; font-weight: 500; font-size: 44px; letter-spacing: -0.01em; display: block; }
+      #slogan-en { margin-top: 14px; font-family: "JBMono", monospace; font-size: 22px; letter-spacing: 0.08em; color: rgba(242, 239, 232, 0.55); display: block; }
+
+      /* subscribe slot (YouTube subscribe element sits on the circle) */
+      #sub-block { position: absolute; left: 120px; top: 600px; width: 880px; height: 260px; display: flex; align-items: center; gap: 44px; }
+      #sub-ring { position: relative; width: 240px; height: 240px; flex: none; display: block; }
+      #sub-ring svg { position: absolute; inset: 0; width: 240px; height: 240px; display: block; overflow: visible; }
+      #sub-copy { display: block; }
+      #sub-copy .ko { font-weight: 600; font-size: 46px; letter-spacing: -0.01em; display: block; }
+      #sub-copy .en { margin-top: 12px; font-family: "JBMono", monospace; font-size: 22px; letter-spacing: 0.22em; color: rgba(242, 239, 232, 0.55); display: block; }
+      #sub-copy .en b { color: var(--amber); font-weight: 500; }
+
+      /* video slots (YouTube video elements sit inside the frames) */
+      .slot { position: absolute; left: 1160px; width: 640px; height: 360px; display: block; }
+      .slot .frame { position: absolute; inset: 0; border: 2px solid rgba(242, 239, 232, 0.22); border-radius: 6px; display: block; }
+      .slot .corner { position: absolute; width: 26px; height: 26px; border-color: var(--amber); border-style: solid; display: block; }
+      .slot .tl { left: -2px; top: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
+      .slot .br { right: -2px; bottom: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+      .slot .label { position: absolute; left: 0; top: -46px; font-family: "JBMono", monospace; font-size: 20px; letter-spacing: 0.22em; color: rgba(242, 239, 232, 0.62); white-space: nowrap; display: block; }
+      .slot .label span { font-family: "Pretendard", sans-serif; letter-spacing: 0.02em; font-size: 22px; font-weight: 500; color: var(--paper); margin-left: 10px; }
+      #slot1 { top: 150px; }
+      #slot2 { top: 590px; }
+
+      #veil { position: absolute; inset: 0; background: var(--ink); display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="latent-outro" data-start="0" data-width="1920" data-height="1080" data-duration="15">
+      <div id="bg" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <div id="bg-fill"></div>
+      </div>
+
+      <section id="field-clip" class="clip" data-start="0" data-duration="15" data-track-index="1">
+        <canvas id="field" width="1920" height="1080"></canvas>
+      </section>
+
+      <section id="ui" class="clip" data-start="0" data-duration="15" data-track-index="2">
+        <div id="brand-block">
+          <div id="wordmark">
+            <span class="wl" id="w-l">L</span>
+            <svg id="glyph-a" viewBox="0 0 116 121" aria-label="A">
+              <path d="M8 121 L58 6 L108 121" fill="none" stroke="#f2efe8" stroke-width="23" stroke-linejoin="miter" />
+              <path id="a-bar" d="M26 82 C 32 71, 39 71, 45 82 S 57 93, 63 82 S 76 71, 83 82 S 91 89, 93 85" fill="none" stroke="#ffb547" stroke-width="9" stroke-linecap="round" />
+            </svg>
+            <span class="wl" id="w-t1">T</span><span class="wl" id="w-e">E</span><span class="wl" id="w-n">N</span><span class="wl" id="w-t2">T</span>
+            <span class="gap"></span>
+            <span class="wl" id="w-f">F</span><span class="wl" id="w-m">M</span>
+          </div>
+          <div id="slogan">프롬프트 너머의 사람을 듣다</div>
+          <div id="slogan-en">Hear the human behind the prompt.</div>
+        </div>
+
+        <div id="sub-block">
+          <div id="sub-ring">
+            <svg viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="118" fill="none" stroke="rgba(242,239,232,0.22)" stroke-width="2" />
+              <path id="ring-arc" d="M 120 2 A 118 118 0 0 1 238 120" fill="none" stroke="#ffb547" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div id="sub-copy">
+            <span class="ko">구독하고, 다음 사람을 만나세요</span>
+            <span class="en"><b>●</b>&nbsp;SUBSCRIBE · 격주 LATENT SESSIONS</span>
+          </div>
+        </div>
+
+        <div id="slot1" class="slot">
+          <div class="label">NEXT<span>다음 회차</span></div>
+          <div class="frame"></div><div class="corner tl"></div><div class="corner br"></div>
+        </div>
+        <div id="slot2" class="slot">
+          <div class="label">MORE<span>추천 영상</span></div>
+          <div class="frame"></div><div class="corner tl"></div><div class="corner br"></div>
+        </div>
+      </section>
+
+      <div id="veil-clip" class="clip" data-start="0" data-duration="15" data-track-index="9">
+        <div id="veil"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function mulberry32(a) {
+          return function () {
+            a |= 0; a = (a + 0x6d2b79f5) | 0;
+            var t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        var rnd = mulberry32(4120);
+        function gauss() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+        function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+        function smooth(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+        function expoOut(x) { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+        function lerp(a, b, k) { return a + (b - a) * k; }
+
+        // particles: drifting latent cloud that streams into a thread along the bottom
+        var N = 2200, P = [];
+        for (var i = 0; i < N; i++) {
+          P.push({
+            r: rnd(),
+            cx: 960 + Math.max(-2.3, Math.min(2.3, gauss())) * 520,
+            cy: 560 + Math.max(-2.3, Math.min(2.3, gauss())) * 260,
+            f1: 0.5 + rnd(), f2: 0.5 + rnd(), p1: rnd() * 6.283, p2: rnd() * 6.283,
+            j: rnd() - 0.5, size: 1.4 + rnd() * 1.6, lum: 0.35 + rnd() * 0.65,
+            thread: rnd() < 0.62   // share of particles that join the thread; the rest keep drifting
+          });
+        }
+        var TY = 1010, NODES = [0.18, 0.47, 0.81];
+        function threadY(r, t) {
+          return TY + 18 * (0.62 * Math.sin(2 * Math.PI * r * 5.2 + t * 1.1) + 0.38 * Math.sin(2 * Math.PI * r * 11.3 - t * 1.9));
+        }
+
+        var ctx = document.getElementById("field").getContext("2d");
+        function draw(t) {
+          ctx.clearRect(0, 0, 1920, 1080);
+          var appear = clamp(t / 0.6);
+          ctx.globalCompositeOperation = "lighter";
+          for (var i = 0; i < N; i++) {
+            var p = P[i];
+            var nx = p.cx + 50 * Math.sin(t * 0.22 * p.f1 + p.p1);
+            var ny = p.cy + 36 * Math.cos(t * 0.19 * p.f2 + p.p2);
+            var a = 0, x = nx, y = ny;
+            if (p.thread) {
+              a = smooth((t - 0.3 - p.r * 1.1) / 0.8);         // thread forms left → right over ~2 s
+              x = lerp(nx, p.r * 1920, a);
+              y = lerp(ny, threadY(p.r, t) + p.j * 4, a);
+            }
+            var h = 0;
+            for (var k = 0; k < 3; k++) { var d = Math.abs(p.r - NODES[k]); if (p.thread && d < 0.025) h = Math.max(h, 1 - d / 0.025); }
+            var cw = h * a * 0.9;
+            var al = p.lum * appear * (p.thread ? lerp(0.32, 0.9, a) : 0.28);
+            ctx.fillStyle = "rgba(" + ((123 + 132 * cw) | 0) + "," + ((92 + 89 * cw) | 0) + "," + ((255 - 184 * cw) | 0) + "," + al.toFixed(3) + ")";
+            ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+          }
+          ctx.globalCompositeOperation = "source-over";
+          for (var k2 = 0; k2 < 3; k2++) {
+            var nIn = expoOut((t - 1.6 - NODES[k2] * 1.1) / 0.5);
+            if (nIn <= 0.001) continue;
+            var nxn = NODES[k2] * 1920, nyn = threadY(NODES[k2], t);
+            ctx.fillStyle = "rgba(255,181,71," + nIn.toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(nxn, nyn, 7 * nIn, 0, 6.283); ctx.fill();
+            ctx.strokeStyle = "rgba(255,181,71," + (0.35 * nIn).toFixed(3) + ")"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(nxn, nyn, 18 + 3 * Math.sin(t * 2.4 + k2), 0, 6.283); ctx.stroke();
+          }
+        }
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+        var clock = { t: 0 };
+        tl.to(clock, { t: 15, duration: 15, ease: "none", onUpdate: function () { draw(clock.t); } }, 0);
+
+        tl.fromTo("#veil", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 0);
+        tl.to("#veil", { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 14.4);
+
+        tl.fromTo("#w-l, #glyph-a, #w-t1, #w-e, #w-n, #w-t2, #w-f, #w-m", { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.4)", stagger: 0.04 }, 0.5);
+        tl.fromTo("#a-bar", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 1.0);
+        tl.fromTo("#slogan", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.0);
+        tl.fromTo("#slogan-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.25);
+
+        tl.fromTo("#slot1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 1.4);
+        tl.fromTo("#slot2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 1.6);
+        tl.fromTo("#sub-block", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.8);
+        // the amber arc orbits the subscribe ring slowly — finite rotation, no infinite repeat
+        tl.fromTo("#ring-arc", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 1.9);
+        tl.fromTo("#ring-arc", { rotation: -90, svgOrigin: "120 120" },
+          { rotation: 990, svgOrigin: "120 120", duration: 12.6, ease: "sine.inOut" }, 1.8);
+
+        window.__timelines["latent-outro"] = tl;
+      })();
+    </script>
+  </body>
+</html>
