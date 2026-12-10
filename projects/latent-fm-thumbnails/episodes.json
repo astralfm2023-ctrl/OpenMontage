@@ -1,0 +1,35 @@
+[
+  {
+    "file": "sample-sessions-ep01",
+    "series": "LATENT SESSIONS",
+    "episode": "EP.01",
+    "hook": "*312번* 다시 만들었다",
+    "sub": "버린 311곡에 대하여",
+    "artist": "새벽모듈 (샘플)",
+    "take": 312,
+    "photo": null,
+    "seed": 1
+  },
+  {
+    "file": "sample-anatomy-ep01",
+    "series": "프롬프트 해부실",
+    "episode": "#01",
+    "hook": "태그 *하나*로 후렴이 바뀐다",
+    "sub": "가사 메타태그 실전 가이드",
+    "artist": null,
+    "take": null,
+    "photo": null,
+    "seed": 7
+  },
+  {
+    "file": "sample-roundtable-ep01",
+    "series": "찬반 라운드테이블",
+    "episode": "#01",
+    "hook": "AI 보컬, *어디까지* 괜찮나?",
+    "sub": "창작자 4인의 토론",
+    "artist": null,
+    "take": null,
+    "photo": null,
+    "seed": 19
+  }
+]
