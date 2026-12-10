@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>LATENT FM — 5s Opening Sting</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Pretendard"; font-weight: 300; src: url("assets/fonts/Pretendard-Light.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "JBMono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "JBMono"; font-weight: 500; src: url("assets/fonts/JetBrainsMono-Medium.ttf") format("truetype"); }
+
+      :root {
+        --ink: #0e0f1a;
+        --violet: #7b5cff;
+        --amber: #ffb547;
+        --paper: #f2efe8;
+      }
+      html, body { margin: 0; padding: 0; background: var(--ink); }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Pretendard", sans-serif;
+        color: var(--paper);
+      }
+      .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; }
+
+      #bg-fill { position: absolute; inset: 0; background: var(--ink); }
+
+      /* S1 prompt */
+      #s1 { display: flex; align-items: center; justify-content: center; }
+      #prompt-line {
+        position: relative;
+        display: block;
+        font-family: "JBMono", monospace;
+        font-size: 44px;
+        font-weight: 400;
+        line-height: 1;
+        white-space: pre;
+        color: var(--paper);
+        width: 30ch;
+      }
+      #prompt-sym { color: var(--amber); }
+      #prompt-mask {
+        position: absolute;
+        top: -10px;
+        left: 2ch;
+        width: 28ch;
+        height: 64px;
+        background: var(--ink);
+        display: block;
+      }
+      #prompt-caret {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 0.55ch;
+        height: 52px;
+        background: var(--amber);
+        display: block;
+      }
+
+      /* Particle field */
+      #field-clip canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+      /* HUD labels S2–S3 */
+      .hud {
+        position: absolute;
+        bottom: 84px;
+        font-family: "JBMono", monospace;
+        font-size: 20px;
+        letter-spacing: 0.18em;
+        color: rgba(242, 239, 232, 0.55);
+        display: block;
+      }
+      #hud-left { left: 96px; }
+      #hud-right { right: 96px; text-align: right; width: 420px; height: 24px; }
+      .hud-count { position: absolute; right: 0; top: 0; display: block; white-space: pre; }
+      .hud-count b { color: var(--amber); font-weight: 500; }
+
+      .caption {
+        position: absolute;
+        display: block;
+        font-family: "Pretendard", sans-serif;
+        font-weight: 500;
+        font-size: 34px;
+        letter-spacing: -0.01em;
+        color: var(--paper);
+        white-space: nowrap;
+      }
+      .caption i {
+        display: inline-block;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: var(--amber);
+        margin-right: 14px;
+        vertical-align: middle;
+        transform: translateY(-3px);
+      }
+
+      /* S5 wordmark */
+      #s5 { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #wordmark {
+        display: flex;
+        align-items: flex-end;
+        font-family: "Pretendard", sans-serif;
+        font-weight: 600;
+        font-size: 170px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        color: var(--paper);
+        height: 140px;
+      }
+      .wl { display: block; }
+      .gap { display: block; width: 0.32em; }
+      #glyph-a { display: block; width: 116px; height: 121px; margin: 0 0.03em 24.5px 0.01em; overflow: visible; }
+      #slogan {
+        margin-top: 72px;
+        font-weight: 500;
+        font-size: 46px;
+        letter-spacing: -0.01em;
+        display: block;
+      }
+      #slogan-en {
+        margin-top: 18px;
+        font-family: "JBMono", monospace;
+        font-size: 22px;
+        letter-spacing: 0.08em;
+        color: rgba(242, 239, 232, 0.6);
+        display: block;
+      }
+      #footer {
+        position: absolute;
+        bottom: 72px;
+        left: 0;
+        width: 1920px;
+        text-align: center;
+        font-family: "JBMono", monospace;
+        font-size: 18px;
+        letter-spacing: 0.32em;
+        color: rgba(242, 239, 232, 0.45);
+        display: block;
+      }
+      #footer b { color: var(--amber); font-weight: 500; }
+
+      #veil { position: absolute; inset: 0; background: var(--ink); display: block; }
+          #series-label {
+        margin-top: 64px;
+        font-family: "JBMono", monospace;
+        font-size: 30px;
+        letter-spacing: 0.42em;
+        color: rgba(242, 239, 232, 0.72);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      #series-label i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="latent-opening" data-start="0" data-width="1920" data-height="1080" data-duration="5">
+      <div id="bg" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <div id="bg-fill"></div>
+      </div>
+
+      <section id="field-clip" class="clip" data-start="0" data-duration="4" data-track-index="2">
+        <canvas id="field" width="1920" height="1080"></canvas>
+      </section>
+
+      <section id="s5" class="clip" data-start="2.7" data-duration="2.3" data-track-index="4">
+        <div id="wordmark">
+          <span class="wl" id="w-l">L</span>
+          <svg id="glyph-a" viewBox="0 0 116 121" aria-label="A">
+            <path id="a-legs" d="M8 121 L58 6 L108 121" fill="none" stroke="#f2efe8" stroke-width="23" stroke-linejoin="miter" />
+            <path id="a-bar" d="M26 82 C 32 71, 39 71, 45 82 S 57 93, 63 82 S 76 71, 83 82 S 91 89, 93 85" fill="none" stroke="#ffb547" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <span class="wl" id="w-t1">T</span>
+          <span class="wl" id="w-e">E</span>
+          <span class="wl" id="w-n">N</span>
+          <span class="wl" id="w-t2">T</span>
+          <span class="gap"></span>
+          <span class="wl" id="w-f">F</span>
+          <span class="wl" id="w-m">M</span>
+        </div>
+        <div id="series-label"><i></i>LATENT SESSIONS</div>
+      </section>
+
+      <div id="veil-clip" class="clip" data-start="0" data-duration="5" data-track-index="9">
+        <div id="veil"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ---------- palette ----------
+        var VIOLET = [123, 92, 255], AMBER = [255, 181, 71], PAPER = [242, 239, 232];
+
+        // ---------- seeded PRNG ----------
+        function mulberry32(a) {
+          return function () {
+            a |= 0; a = (a + 0x6d2b79f5) | 0;
+            var t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        var rnd = mulberry32(880);
+        function gauss() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+        // ---------- easing helpers (pure) ----------
+        function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+        function inOut2(x) { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+        function sineInOut(x) { x = clamp(x); return -(Math.cos(Math.PI * x) - 1) / 2; }
+        function expoOut(x) { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+        function lerp(a, b, k) { return a + (b - a) * k; }
+
+        // ---------- particles ----------
+        var N = 2600;
+        var P = [];
+        for (var i = 0; i < N; i++) {
+          var gx = gauss(), gy = gauss();
+          P.push({
+            sx: 600 + rnd() * 720, sy: 540 + (rnd() - 0.5) * 30,           // spawn: the prompt line
+            cx: 960 + Math.max(-2.2, Math.min(2.2, gx)) * 430,               // cloud home
+            cy: 540 + Math.max(-2.2, Math.min(2.2, gy)) * 200,
+            f1: 0.6 + rnd(), f2: 0.6 + rnd(), f3: 0.6 + rnd(), f4: 0.6 + rnd(),
+            p1: rnd() * 6.283, p2: rnd() * 6.283, p3: rnd() * 6.283, p4: rnd() * 6.283,
+            j: rnd() - 0.5, size: 1.6 + rnd() * 1.8, lum: 0.45 + rnd() * 0.55,
+            r: 0
+          });
+        }
+        // rank by cloud x so convergence flows naturally left→right
+        var order = P.map(function (p, k) { return k; }).sort(function (a, b) { return P[a].cx - P[b].cx; });
+        order.forEach(function (k, idx) { P[k].r = idx / (N - 1); });
+
+        var TOUCHES = [
+          { t: 0.45, x: 470, y: 430 },
+          { t: 0.75, x: 990, y: 650 },
+          { t: 1.05, x: 1400, y: 400 }
+        ];
+        var WL = 260, WW = 1400, WY = 540;
+
+        function waveY(r, t, amp) {
+          var env = Math.pow(Math.sin(Math.PI * r), 1.2);
+          return WY + amp * env * (0.62 * Math.sin(2 * Math.PI * r * 3.2 + t * 1.4) + 0.38 * Math.sin(2 * Math.PI * r * 7.1 - t * 2.3));
+        }
+
+        // A-crossbar target in fixed composition coordinates (measured once offline with fonts loaded:
+        // #a-bar bbox = 588.9, 486.25, 67 x 16.5 (opening layout)). Fixed numbers keep every seek deterministic.
+        var BAR = { x: 588.9, y: 494.5, w: 67, h: 16.5 };
+        function barRect() { return BAR; }
+
+        var canvas = document.getElementById("field");
+        var ctx = canvas.getContext("2d");
+
+        function draw(t) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, 1920, 1080);
+          if (t < 0) return;
+
+          var emerge = 1;
+          var spawnAlpha = clamp(t / 0.35);
+          var g = sineInOut((t - 1.15) / 0.75);                  // global convergence
+          var amp = 150 * (1 + 0.08 * Math.sin(t * 2.1));
+          var c = inOut2((t - 2.5) / 0.75);                     // compress into the A bar
+          var fade = 1 - clamp((t - 3.05) / 0.4);
+          if (fade <= 0) return;
+
+          // slow camera push across S2–S3, released on convergence
+          var cam = 1 + 0.04 * inOut2(t / 1.2) * (1 - g);
+          ctx.translate(960, 540); ctx.scale(cam, cam); ctx.translate(-960, -540);
+
+          var bar = c > 0 ? barRect() : null;
+          ctx.globalCompositeOperation = "lighter";
+
+          for (var i = 0; i < N; i++) {
+            var p = P[i];
+            // noise-field position
+            var nx = p.cx + 60 * Math.sin(t * 0.31 * p.f1 + p.p1) + 25 * Math.sin(t * 0.9 * p.f2 + p.p2);
+            var ny = p.cy + 45 * Math.cos(t * 0.27 * p.f3 + p.p3) + 20 * Math.sin(t * 1.3 * p.f4 + p.p4);
+            nx = lerp(p.sx, nx, emerge); ny = lerp(p.sy, ny, emerge);
+
+            // human touches: wavefront alignment
+            var h = 0, hc = 0;
+            for (var k = 0; k < 3; k++) {
+              var T = TOUCHES[k];
+              if (t < T.t) continue;
+              var dx = p.cx - T.x, dy = p.cy - T.y, d = Math.sqrt(dx * dx + dy * dy);
+              if (d > 400) continue;
+              var inf = expoOut((t - T.t - d / 1800) / 0.45);
+              if (inf > h) h = inf;
+              if (d < 230) { var hi = inf * (1 - d / 230); if (hi > hc) hc = hi; }
+            }
+            var a = 0.55 * h;
+            a = a + (1 - a) * g;
+
+            var wx = WL + p.r * WW;
+            var wy = waveY(p.r, t, amp) + p.j * 6;
+            var x = lerp(nx, wx, a), y = lerp(ny, wy, a);
+
+            if (bar) {
+              var bx = bar.x + p.r * bar.w;
+              var by = bar.y + (wy - WY) * (bar.h * 0.5 / 170);
+              x = lerp(x, bx, c); y = lerp(y, by, c);
+            }
+
+            var cw = Math.min(1, hc * 1.6) * 0.9;
+            var col = cw > 0 ? [lerp(VIOLET[0], AMBER[0], cw), lerp(VIOLET[1], AMBER[1], cw), lerp(VIOLET[2], AMBER[2], cw)] : VIOLET;
+            var alpha = p.lum * spawnAlpha * fade * (0.85 + 0.15 * g);
+            var s = p.size * (1 - 0.5 * c);
+            ctx.fillStyle = "rgba(" + (col[0] | 0) + "," + (col[1] | 0) + "," + (col[2] | 0) + "," + alpha.toFixed(3) + ")";
+            ctx.fillRect(x - s / 2, y - s / 2, s, s);
+          }
+
+          ctx.globalCompositeOperation = "source-over";
+
+          // touch rings + origin dots
+          for (var k2 = 0; k2 < 3; k2++) {
+            var T2 = TOUCHES[k2], age = t - T2.t;
+            if (age < 0 || age > 0.9) continue;
+            var ring = expoOut(age / 0.6);
+            ctx.strokeStyle = "rgba(255,181,71," + (0.85 * (1 - clamp(age / 0.7))).toFixed(3) + ")";
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(T2.x, T2.y, 12 + ring * 380, 0, 6.283); ctx.stroke();
+            ctx.fillStyle = "rgba(255,181,71," + (1 - clamp((age - 0.3) / 0.5)).toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(T2.x, T2.y, 7, 0, 6.283); ctx.fill();
+          }
+
+          // amber decision nodes on the converged wave (signature beat)
+          var nodeIn = expoOut((t - 1.9) / 0.4) * fade;
+          if (nodeIn > 0.001) {
+            for (var k3 = 0; k3 < 3; k3++) {
+              var rr = (TOUCHES[k3].x - WL) / WW;
+              var nxn = WL + rr * WW, nyn = waveY(rr, t, amp);
+              if (bar) { nxn = lerp(nxn, bar.x + rr * bar.w, c); nyn = lerp(nyn, bar.y + (nyn - WY) * (bar.h * 0.5 / 170), c); }
+              ctx.fillStyle = "rgba(255,181,71," + nodeIn.toFixed(3) + ")";
+              ctx.beginPath(); ctx.arc(nxn, nyn, 9 * nodeIn, 0, 6.283); ctx.fill();
+              ctx.strokeStyle = "rgba(255,181,71," + (0.4 * nodeIn).toFixed(3) + ")";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(nxn, nyn, 22 + 4 * Math.sin(t * 3 + k3), 0, 6.283); ctx.stroke();
+            }
+          }
+        }
+
+        // ---------- timeline ----------
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+        var clock = { t: 0 };
+        tl.to(clock, { t: 5, duration: 5, ease: "none", onUpdate: function () { draw(clock.t); } }, 0);
+
+        tl.fromTo("#veil", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "sine.inOut" }, 0);
+        tl.to("#veil", { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 4.6);
+
+        tl.fromTo("#glyph-a", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.inOut" }, 2.85);
+        tl.fromTo("#w-l, #w-t1, #w-e, #w-n, #w-t2, #w-f, #w-m",
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)", stagger: 0.035 }, 2.8);
+        tl.fromTo("#a-bar", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 3.05);
+        tl.fromTo("#series-label", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+
+        window.__timelines["latent-opening"] = tl;
+      })();
+    </script>
+  </body>
+</html>

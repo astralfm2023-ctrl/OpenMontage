@@ -6,10 +6,13 @@ This is a 30-second brand teaser for LATENT FM. The brand plan is in `docs/brand
 |---|---|
 | `renders/latent-fm-teaser-16x9.mp4` | Final 1920×1080 with audio |
 | `renders/latent-fm-teaser-9x16.mp4` | Final 1080×1920 (Shorts / Reels) with audio |
+| `renders/latent-fm-opening-5s.mp4` | 5 s opening sting for LATENT SESSIONS (1920×1080, audio, fades in/out of black) |
 | `art-direction.md` | taste_profile, scene plan, sound design |
 | `hf/index.html` | HyperFrames composition, 16:9 |
 | `hf-vertical/index.html` | HyperFrames composition, 9:16 |
+| `hf-opening/index.html` | HyperFrames composition, 5 s opening sting |
 | `assets/audio/make_sfx.py` | Procedural sound logo and SFX, frame-locked to the timeline |
+| `assets/audio/make_opening_sfx.py` | Sound for the 5 s sting (SFX only, no music bed; gain −2.9 dB → −14 LUFS) |
 | `artifacts/decision_log.json` | Approved production decisions |
 
 ## Regenerate

@@ -77,6 +77,16 @@
       ],
       "reason": "Concept works without voice; 0/13 TTS configured.",
       "approved_by": "user"
+    },
+    {
+      "category": "deliverable",
+      "subject": "5s opening sting",
+      "selected": "hf-opening: condensed convergence (touches 0.45-1.05 s, converge 1.15-1.9 s, A-bar 2.5-3.25 s, LATENT SESSIONS label 3.4 s), SFX-only audio",
+      "options_considered": [
+        "reuse teaser music bed (rejected_because: 5 s cut of the bed has no resolution; sting must stand alone)"
+      ],
+      "reason": "Same grammar as the teaser so it reads as the channel signature; no new paid generation.",
+      "approved_by": "user"
     }
   ]
 }
