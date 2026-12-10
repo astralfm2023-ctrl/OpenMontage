@@ -1,0 +1,82 @@
+{
+  "project": "latent-fm-teaser",
+  "decisions": [
+    {
+      "category": "concept_selection",
+      "subject": "Teaser concept",
+      "selected": "A. 수렴 (Convergence)",
+      "options_considered": [
+        "A. 수렴",
+        "B. 312번째 테이크",
+        "C. 주파수 맞추기"
+      ],
+      "reason": "Directly visualises brand rule violet=model / amber=human and doubles as channel opening signature.",
+      "approved_by": "user"
+    },
+    {
+      "category": "render_runtime_selection",
+      "subject": "Composition runtime",
+      "selected": "hyperframes",
+      "options_considered": [
+        {
+          "option": "hyperframes",
+          "note": "HTML Canvas/GSAP; ideal for particles + kinetic type"
+        },
+        {
+          "option": "remotion",
+          "rejected_because": "node_modules not installed on this machine; stock scene stack offers little for this concept"
+        },
+        {
+          "option": "ffmpeg",
+          "rejected_because": "cannot author motion graphics"
+        }
+      ],
+      "reason": "Particle/waveform motion is native to canvas + GSAP.",
+      "approved_by": "user"
+    },
+    {
+      "category": "composition_mode",
+      "subject": "Authoring mode",
+      "selected": "atelier",
+      "options_considered": [
+        "atelier",
+        "templated"
+      ],
+      "reason": "Brand hero piece; HyperFrames is inherently atelier.",
+      "approved_by": "user"
+    },
+    {
+      "category": "music_selection",
+      "subject": "Background music",
+      "selected": "LumiMusic V5_5 generate_music take 729b22aa-b734-4b20-8f31-c43f9e58b67b_1",
+      "options_considered": [
+        "take _0 (rejected_because: flat envelope, no build)",
+        "procedural only",
+        "Pixabay library"
+      ],
+      "reason": "Quiet start, builds to ~20 s, resolves at end; matches convergence beat. Cost 10 credits.",
+      "approved_by": "user"
+    },
+    {
+      "category": "sound_design",
+      "subject": "Sound logo",
+      "selected": "procedural numpy synthesis (make_sfx.py)",
+      "options_considered": [
+        "procedural",
+        "generated SFX"
+      ],
+      "reason": "Free and frame-locked to the timeline: noise narrows into A3-E4-C#5 motif at 19.0-20.4 s.",
+      "approved_by": "user"
+    },
+    {
+      "category": "narration",
+      "subject": "Voice",
+      "selected": "none (text-only)",
+      "options_considered": [
+        "TTS narration (rejected_because: no TTS provider configured)"
+      ],
+      "reason": "Concept works without voice; 0/13 TTS configured.",
+      "approved_by": "user"
+    }
+  ]
+}
