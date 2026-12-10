@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>LATENT FM — Channel Art</title>
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 500; src: url("fonts/Pretendard-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 600; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "JBMono"; font-weight: 400; src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "JBMono"; font-weight: 500; src: url("fonts/JetBrainsMono-Medium.ttf") format("truetype"); }
+  :root { --ink: #0e0f1a; --violet: #7b5cff; --amber: #ffb547; --paper: #f2efe8; }
+  body { margin: 0; background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: flex-start; }
+  .board { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); font-family: "Pretendard", sans-serif; flex: none; }
+  .board canvas { position: absolute; inset: 0; display: block; }
+  .layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .wordmark { display: flex; align-items: flex-end; font-weight: 600; line-height: 1; letter-spacing: 0.04em; position: relative; }
+  .wordmark span { display: block; }
+  .wordmark .gap { width: 0.32em; }
+  .glyph { display: block; overflow: visible; }
+  .mono { font-family: "JBMono", monospace; }
+  .amber { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- ============ PROFILE 800x800 ============ -->
+<div id="profile" class="board" style="width:800px;height:800px">
+  <canvas id="c-profile" width="800" height="800"></canvas>
+  <div class="layer">
+    <svg id="p-glyph" class="glyph" viewBox="0 0 116 121" style="width:330px;height:344px;transform:translateY(-6px)">
+      <path d="M8 121 L58 6 L108 121" fill="none" stroke="#f2efe8" stroke-width="23" stroke-linejoin="miter" />
+      <path id="p-bar" d="M24 82 C 31 70, 38 70, 45 82 S 57 94, 63 82 S 76 70, 84 82 S 92 90, 94 85" fill="none" stroke="#ffb547" stroke-width="9" stroke-linecap="round" />
+    </svg>
+  </div>
+</div>
+
+<!-- ============ YOUTUBE BANNER 2560x1440 (safe 1546x423) ============ -->
+<div id="banner" class="board" style="width:2560px;height:1440px">
+  <canvas id="c-banner" width="2560" height="1440"></canvas>
+  <div class="layer" style="padding-top: 80px; box-sizing: border-box;">
+    <div class="wordmark" style="font-size:190px;height:150px">
+      <span>L</span>
+      <svg class="glyph" viewBox="0 0 116 121" style="width:129.6px;height:135.2px;margin:0 0.03em 27.4px 0.01em">
+        <path d="M8 121 L58 6 L108 121" fill="none" stroke="#f2efe8" stroke-width="23" stroke-linejoin="miter" />
+        <path id="b-bar" d="M26 82 C 32 71, 39 71, 45 82 S 57 93, 63 82 S 76 71, 83 82 S 91 89, 93 85" fill="none" stroke="#ffb547" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <span>T</span><span>E</span><span>N</span><span>T</span><span class="gap"></span><span>F</span><span>M</span>
+    </div>
+    <div style="margin-top:58px;font-weight:500;font-size:50px;letter-spacing:-0.01em">프롬프트 너머의 사람을 듣다</div>
+    <div class="mono" style="margin-top:20px;font-size:24px;letter-spacing:0.22em;color:rgba(242,239,232,0.55)"><span class="amber">88.0</span>&nbsp;&nbsp;·&nbsp;&nbsp;AI MUSIC STORIES&nbsp;&nbsp;·&nbsp;&nbsp;격주 LATENT SESSIONS</div>
+  </div>
+</div>
+
+<!-- ============ PODCAST COVER 3000x3000 ============ -->
+<div id="cover" class="board" style="width:3000px;height:3000px">
+  <canvas id="c-cover" width="3000" height="3000"></canvas>
+  <div class="mono" style="position:absolute;left:240px;top:230px;font-size:64px;letter-spacing:0.18em;color:rgba(242,239,232,0.6)">LATENT <span class="amber">88.0</span></div>
+  <div class="mono" style="position:absolute;right:240px;top:230px;font-size:64px;letter-spacing:0.18em;color:rgba(242,239,232,0.6)">AI MUSIC STORIES</div>
+  <div style="position:absolute;left:0;right:0;bottom:300px;display:flex;flex-direction:column;align-items:center">
+    <div class="wordmark" style="font-size:380px;height:300px">
+      <span>L</span>
+      <svg class="glyph" viewBox="0 0 116 121" style="width:259.3px;height:270.5px;margin:0 0.03em 54.8px 0.01em">
+        <path d="M8 121 L58 6 L108 121" fill="none" stroke="#f2efe8" stroke-width="23" stroke-linejoin="miter" />
+        <path d="M26 82 C 32 71, 39 71, 45 82 S 57 93, 63 82 S 76 71, 83 82 S 91 89, 93 85" fill="none" stroke="#ffb547" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <span>T</span><span>E</span><span>N</span><span>T</span><span class="gap"></span><span>F</span><span>M</span>
+    </div>
+    <div style="margin-top:130px;font-weight:500;font-size:120px;letter-spacing:-0.01em">프롬프트 너머의 사람을 듣다</div>
+    <div class="mono" style="margin-top:44px;font-size:58px;letter-spacing:0.06em;color:rgba(242,239,232,0.6)">Hear the human behind the prompt.</div>
+  </div>
+</div>
+
+<script>
+function mulberry32(a){return function(){a|=0;a=(a+0x6d2b79f5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function smooth(e0,e1,x){var t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t);}
+var VIOLET=[123,92,255], AMBER=[255,181,71];
+
+// A field of particles that is chaotic on the left and converges into a waveform on the right.
+// o: {n, seed, x0, x1, y, orderFrom, orderTo, spreadY, spreadX, amp(r)->px, phase, alpha(r)->0..1, size, nodes:[r], nodeR, touchAmber}
+function drawThread(ctx, o){
+  var rnd = mulberry32(o.seed);
+  function g(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function wave(r){return o.amp(r)*(0.62*Math.sin(2*Math.PI*r*o.k1+o.phase)+0.38*Math.sin(2*Math.PI*r*o.k2-o.phase*1.7));}
+  ctx.globalCompositeOperation='lighter';
+  for(var i=0;i<o.n;i++){
+    var r=rnd(), gx=g(), gy=g(), jit=rnd()-0.5, lum=0.45+rnd()*0.55, sz=o.size*(0.7+rnd()*0.9);
+    var a=smooth(o.orderFrom,o.orderTo,r);
+    var x=o.x0+r*(o.x1-o.x0)+(1-a)*gx*o.spreadX;
+    var y=o.y+wave(r)*a+jit*o.thick+(1-a)*gy*o.spreadY;
+    var h=0;
+    (o.nodes||[]).forEach(function(nr){var d=Math.abs(r-nr);if(d<o.touch){h=Math.max(h,1-d/o.touch);}});
+    var cw=Math.min(1,h*1.4)*0.9;
+    var c=[VIOLET[0]+(AMBER[0]-VIOLET[0])*cw,VIOLET[1]+(AMBER[1]-VIOLET[1])*cw,VIOLET[2]+(AMBER[2]-VIOLET[2])*cw];
+    var al=lum*o.alpha(r)*(0.75+0.25*a);
+    ctx.fillStyle='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+al.toFixed(3)+')';
+    ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+  }
+  ctx.globalCompositeOperation='source-over';
+  (o.nodes||[]).forEach(function(nr){
+    var nx=o.x0+nr*(o.x1-o.x0), ny=o.y+wave(nr)*smooth(o.orderFrom,o.orderTo,nr);
+    var al=o.alpha(nr);
+    ctx.fillStyle='rgba(255,181,71,'+al.toFixed(3)+')';
+    ctx.beginPath();ctx.arc(nx,ny,o.nodeR,0,6.283);ctx.fill();
+    ctx.strokeStyle='rgba(255,181,71,'+(0.4*al).toFixed(3)+')';ctx.lineWidth=o.nodeR*0.18;
+    ctx.beginPath();ctx.arc(nx,ny,o.nodeR*2.5,0,6.283);ctx.stroke();
+  });
+}
+function barCenter(id, boardId){
+  var b=document.getElementById(id).getBoundingClientRect(), r=document.getElementById(boardId).getBoundingClientRect();
+  return {x:b.left-r.left+b.width/2, y:b.top-r.top+b.height/2, w:b.width};
+}
+
+document.fonts.ready.then(function(){
+  // PROFILE — faint field threading through the crossbar, faded to a circle
+  (function(){
+    var ctx=document.getElementById('c-profile').getContext('2d');
+    var bc=barCenter('p-bar','profile');
+    drawThread(ctx,{n:1500,seed:11,x0:40,x1:760,y:bc.y,orderFrom:0.18,orderTo:0.42,spreadX:30,spreadY:120,thick:5,size:3.2,
+      k1:2.2,k2:5.3,phase:0.6,touch:0,nodes:[],nodeR:0,
+      amp:function(r){return 70*Math.pow(Math.abs(r-0.5)*2,1.5)+6;},
+      alpha:function(r){return 0.75*(1-Math.pow(Math.abs(r-0.5)*2,6));}});
+    // circular vignette so the mark reads in a circle crop
+    ctx.globalCompositeOperation='destination-in';
+    var gr=ctx.createRadialGradient(400,400,250,400,400,390);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gr;ctx.fillRect(0,0,800,800);ctx.globalCompositeOperation='source-over';
+  })();
+
+  // BANNER — the wave literally threads through the A crossbar
+  (function(){
+    var ctx=document.getElementById('c-banner').getContext('2d');
+    var bc=barCenter('b-bar','banner');
+    drawThread(ctx,{n:7000,seed:23,x0:0,x1:2560,y:bc.y,orderFrom:0.06,orderTo:0.2,spreadX:60,spreadY:260,thick:5,size:3,
+      k1:9,k2:21,phase:1.1,touch:0.03,nodes:[0.235,0.79,0.88],nodeR:11,
+      // calm thread at crossbar height across the wordmark (r≈0.28–0.72), full signal outside it
+      amp:function(r){var out=Math.max(0.27-r,r-0.73,0);return 5+115*smooth(0,0.06,out);},
+      alpha:function(r){var inWord=1-smooth(0,0.04,Math.max(0.29-r,r-0.71,0));return (1-smooth(0.82,1.0,r)*0.85)*(1-0.45*inWord);}});
+  })();
+
+  // COVER — cloud converging into a breathing waveform with three amber decisions
+  (function(){
+    var ctx=document.getElementById('c-cover').getContext('2d');
+    drawThread(ctx,{n:9000,seed:37,x0:240,x1:2760,y:1180,orderFrom:0.18,orderTo:0.46,spreadX:120,spreadY:420,thick:9,size:5.5,
+      k1:3.2,k2:7.1,phase:0.9,touch:0.035,nodes:[0.55,0.7,0.86],nodeR:22,
+      amp:function(r){return 300*Math.pow(Math.sin(Math.PI*r),1.2);},
+      alpha:function(r){return 1;}});
+  })();
+
+  document.body.setAttribute('data-ready','1');
+});
+</script>
+</body>
+</html>
